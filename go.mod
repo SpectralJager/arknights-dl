@@ -1,4 +1,4 @@
-module arknights-dl
+module github.com/SpectralJager/arknights-dl
 
 go 1.27
 

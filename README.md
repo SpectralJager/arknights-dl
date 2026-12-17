@@ -10,7 +10,17 @@ Point it at an existing install to update it: files that already match the lates
 - Around 3.6 GiB of free disk space for a fresh install
 - Network access to the official launcher API and CDN
 
-## Build
+## Install
+
+Install directly from GitHub with Go 1.27 or newer:
+
+```sh
+go install github.com/SpectralJager/arknights-dl@latest
+```
+
+This places `arknights-dl` (or `arknights-dl.exe` on Windows) in Go's bin directory: `$(go env GOPATH)/bin` on macOS/Linux (usually `~/go/bin`) or `%USERPROFILE%\go\bin` on Windows. Make sure that directory is on your `PATH`.
+
+Or build from a clone:
 
 ```sh
 go build -o arknights-dl .
@@ -19,7 +29,7 @@ go build -o arknights-dl .
 ## Usage
 
 ```sh
-./arknights-dl -out /path/to/Arknights
+arknights-dl -out /path/to/Arknights
 ```
 
 On Windows:
@@ -41,10 +51,10 @@ Examples:
 
 ```sh
 # Check the latest version without downloading
-./arknights-dl -version
+arknights-dl -version
 
 # Fresh install or update an existing directory
-./arknights-dl -out /path/to/Arknights -jobs 4
+arknights-dl -out /path/to/Arknights -jobs 4
 ```
 
 Exit codes: `0` on success or when already up to date, `1` on download or network failure, `2` on invalid usage or proxy settings.
@@ -90,21 +100,21 @@ Pass `-proxy` with the protocol chosen from the URL scheme. Credentials are take
 
 ```sh
 # HTTP proxy
-./arknights-dl -out ./Arknights -proxy http://127.0.0.1:8080
+arknights-dl -out ./Arknights -proxy http://127.0.0.1:8080
 
 # HTTP proxy with authentication
-./arknights-dl -out ./Arknights -proxy http://user:pass@proxy.example:8080
+arknights-dl -out ./Arknights -proxy http://user:pass@proxy.example:8080
 
 # HTTPS proxy
-./arknights-dl -out ./Arknights -proxy https://user:pass@proxy.example:8443
+arknights-dl -out ./Arknights -proxy https://user:pass@proxy.example:8443
 
 # SOCKS5 / SOCKS5 with remote DNS
-./arknights-dl -out ./Arknights -proxy socks5://user:pass@127.0.0.1:1080
-./arknights-dl -out ./Arknights -proxy socks5h://127.0.0.1:1080
+arknights-dl -out ./Arknights -proxy socks5://user:pass@127.0.0.1:1080
+arknights-dl -out ./Arknights -proxy socks5h://127.0.0.1:1080
 
 # SOCKS4 / SOCKS4a
-./arknights-dl -out ./Arknights -proxy socks4://127.0.0.1:1080
-./arknights-dl -out ./Arknights -proxy socks4a://user@127.0.0.1:1080
+arknights-dl -out ./Arknights -proxy socks4://127.0.0.1:1080
+arknights-dl -out ./Arknights -proxy socks4a://user@127.0.0.1:1080
 ```
 
 - `http`, `https`, `socks5`, and `socks5h` use Go's built-in proxy support.
